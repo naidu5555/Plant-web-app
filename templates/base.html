@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Plant Care{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}" data-bg="{{ url_for('static', filename='img/bg_' ~ (bg or 'home') ~ '.jpg') }}">
+  <div class="bg" style="background-image:url('{{ url_for('static', filename='img/bg_' ~ (bg or 'home') ~ '.jpg') }}')"></div>
+  <div class="bg-overlay"></div>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="{{ url_for('home') }}"><span class="logo">&#127807;</span><span>Plant Care</span></a>
+      <a class="avatar" href="{{ url_for('settings') }}" id="avatar" title="Settings">G</a>
+    </header>
+    {% block content %}{% endblock %}
+    <p class="statement">{{ statement }}</p>
+  </div>
+  <nav class="nav glass">
+    <a href="{{ url_for('home') }}" class="{{ 'on' if active == 'home' }}"><i>&#127968;</i>Home</a>
+    <a href="{{ url_for('garden') }}" class="{{ 'on' if active == 'garden' }}"><i>&#127807;</i>Garden</a>
+    <a href="{{ url_for('tips') }}" class="{{ 'on' if active == 'tips' }}"><i>&#128214;</i>Care tips</a>
+    <a href="{{ url_for('settings') }}" class="{{ 'on' if active == 'settings' }}"><i>&#9881;&#65039;</i>Settings</a>
+  </nav>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

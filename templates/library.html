@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set bg = 'garden' %}
+{% block content %}
+<h2 class="page-title">Disease library</h2>
+<form class="search glass" action="{{ url_for('library') }}" method="get">
+  <span>&#128269;</span>
+  <input name="q" value="{{ q }}" placeholder="Search crop or disease, e.g. tomato, rust, blight" autofocus>
+</form>
+{% if not items %}
+<div class="glass pad empty"><div class="big">&#128269;</div><b>No match</b><p>Try a crop name (tomato, apple) or a disease word (rust, blight, mildew).</p></div>
+{% endif %}
+<div class="list">
+{% for i in items %}
+  <a class="glass item" href="{{ url_for('disease', label=i.label) }}">
+    <span class="dot {{ 'ok' if i.healthy else 'bad' }}">{{ '✔' if i.healthy else '●' }}</span>{{ i.name }}<span class="chev">&rsaquo;</span>
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

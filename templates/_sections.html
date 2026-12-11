@@ -1,0 +1,21 @@
+{# Description, symptoms, treatment, prevention for one class. Only verified text is shown as disease-specific. #}
+{% macro bullets(items) %}<ul>{% for s in items %}<li>{{ s }}</li>{% endfor %}</ul>{% endmacro %}
+{% macro sections(s, show_chem) %}
+<div class="block"><h5>&#128214; {{ 'About this result' if s.healthy else 'What it is' }}</h5><p>{{ s.description }}</p></div>
+{% if s.info %}
+<div class="block"><h5>&#128065; Symptoms and how to tell it apart</h5><p>{{ s.info.tell_apart }}</p></div>
+<div class="block"><h5>&#129657; Treatment: first steps</h5>{{ bullets(s.info.cultural) }}</div>
+<div class="block"><h5>&#129514; Chemical options</h5>
+  {% if not show_chem %}<p class="muted">Shown only for high-confidence results. Confirm the diagnosis on the plant first.</p>
+  {% else %}
+    {% if s.info.chemicals %}{{ bullets(s.info.chemicals) }}{% else %}<p>No chemical treatment listed.</p>{% endif %}
+    <p class="muted small">{{ s.info.caution }}</p>
+  {% endif %}
+</div>
+{% elif not s.healthy %}
+<div class="block"><h5>&#8505;&#65039; Treatment guidance</h5>
+  <p>Verified, disease-specific treatment advice has not been added for this disease yet. Confirm the problem on the plant and ask your local agriculture or extension office what is approved where you live.</p></div>
+{% endif %}
+<div class="block"><h5>&#128737; {{ 'Keeping it healthy' if s.healthy else 'Prevention and recovery' }} (general practices)</h5>{{ bullets(s.general) }}</div>
+{% if s.info %}<p class="muted small">Sources: {{ s.info.sources | join('; ') }}</p>{% endif %}
+{% endmacro %}

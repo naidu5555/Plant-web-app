@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set bg = 'garden' %}
+{% block content %}
+<h2 class="page-title">Settings</h2>
+<section class="glass pad"><h4>Profile</h4>
+  <input id="name-in" placeholder="Your name">
+  <button class="btn solid wide" id="name-save" type="button">Save name</button></section>
+<section class="glass pad"><h4>About the model</h4>
+  <p><b>{{ config.model_name }}</b> &middot; {{ n_classes }} classes &middot; runs on CPU with ONNX Runtime.</p>
+  <p class="small">{{ config.training_data }}</p>
+  {% if config.test_accuracy_top1 %}
+  <h5>Measured top-1 accuracy (held-out test sets)</h5>
+  <table class="acc">{% for k, v in config.test_accuracy_top1.items() %}<tr><td>{{ k }}</td><td>{{ '%.1f' % (v * 100) }}%</td></tr>{% endfor %}</table>
+  {% endif %}
+  <p class="muted small">Field photos are much harder than lab photos. The model must pick one of its {{ n_classes }} classes, so a plant or problem it does not know can get a wrong answer.</p>
+</section>
+<section class="glass pad"><h4>Your data</h4>
+  <p class="small">Plants, scan history and reminders are stored only in this browser.</p>
+  <button class="btn danger wide" id="wipe" type="button">Delete all plants, photos and reminders</button></section>
+{% endblock %}
+{% block scripts %}<script>PC.settingsInit();
+</script>{% endblock %}

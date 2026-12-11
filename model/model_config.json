@@ -1,0 +1,17 @@
+{
+ "model_name": "EfficientNet-Lite0 (distilled from ConvNeXt-Tiny)",
+ "onnx_file": "plant_effnet_lite0.onnx",
+ "labels_file": "labels.json",
+ "input_size": 224,
+ "resize": 256,
+ "input_format": "float32 NCHW RGB 0..1 (normalisation inside the model)",
+ "temperature": 0.8193100690841675,
+ "likely_threshold": 0.7,
+ "possible_threshold": 0.3,
+ "training_data": "PlantVillage + PlantWild (train) ; PlantDoc held out for testing only",
+ "test_accuracy_top1": {
+  "PlantVillage": 0.986,
+  "PlantWild": 0.69,
+  "PlantDoc": 0.553
+ }
+}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% set bg = 'home' %}
+{% block content %}
+<section class="glass pad empty"><div class="big">&#9888;&#65039;</div><b>{{ message }}</b>
+  <p><a class="btn solid" href="{{ url_for('home') }}">Back to home</a></p></section>
+{% endblock %}

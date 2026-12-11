@@ -1,0 +1,29 @@
+{
+ "Tomato___early_blight": {
+  "tell_apart": "Rings inside the spots suggest early blight. Septoria spots are small, similar in size and have no rings. Late blight often also marks the stems.",
+  "cultural": ["Remove badly spotted lower leaves (no more than about a third of the plant) and keep them away from the crop.",
+   "Stake or trellis, space the plants, mulch the soil and water at the base so leaves stay dry.",
+   "Rotate away from tomato, potato and pepper for about two years; remove nightshade weeds and volunteer plants.",
+   "Clean hands and tools after touching infected plants."],
+  "chemicals": ["Chlorothalonil, mancozeb, maneb (garden use in US guides)",
+   "Azoxystrobin, boscalid, mandipropamid + difenoconazole (commercial fields in US guides)"],
+  "caution": "FUNGICIDE",
+  "sources": ["canr.msu.edu (Early Blight of Tomato)", "extension.colostate.edu (Tomato Early Blight)", "extension.umn.edu (Early blight)"]
+ },
+ "Tomato___septoria_leaf_spot": {
+  "tell_apart": "Small, uniform spots with no rings point to septoria; black dots in the centers confirm it. It can be mistaken for bacterial spot.",
+  "cultural": ["Remove infected lower leaves and avoid working among the plants when leaves are wet.",
+   "Stake, mulch and water at the base; rotate crops and clear plant debris after harvest."],
+  "chemicals": ["The same protectant fungicides used for early blight, on a shorter 7-10 day interval",
+   "Fixed copper products (listed by one US extension service)"],
+  "caution": "FUNGICIDE",
+  "sources": ["extension.okstate.edu (Septoria leaf spot)", "extension.umd.edu (Septoria leaf spot, tomatoes)", "Virginia Cooperative Extension pub. 450-711"]
+ },
+ "Tomato___bacterial_spot": {
+  "tell_apart": "Looks like septoria in the early stage. Spots on fruit are larger than on septoria.",
+  "cultural": ["Remove spotted leaves, keep foliage dry, stake and mulch.", "Do not save seed from infected plants.", "Do not work among wet plants."],
+  "chemicals": [],
+  "caution": "Ordinary fungicides do not control bacteria. Ask your local agriculture office whether any product is registered for bacterial spot where you are.",
+  "sources": ["ipm.missouri.edu (Preventing Foliar Tomato Blights)", "extension.umn.edu (Tomato leaf spot diseases)"]
+ }
+}

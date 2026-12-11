@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_sections.html" import sections %}
+{% set bg = 'garden' %}
+{% block content %}
+<a class="back" href="{{ url_for('library') }}">&larr; Disease library</a>
+<section class="glass card-result {{ 'healthy' if sec.healthy else 'likely' }}">
+  <div class="rhead"><div><h2>{{ crop }}</h2><h3>{{ cond }}</h3></div></div>
+  <div class="rbody">
+    <p class="muted small">Reference page. To check a real plant, scan it. Chemical options are information only: confirm the diagnosis first.</p>
+    {{ sections(sec, true) }}
+  </div>
+</section>
+{% endblock %}

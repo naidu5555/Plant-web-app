@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% from "_sections.html" import sections %}
+{% set bg = 'diagnose' %}
+{% block content %}
+<h2 class="page-title">Plant diagnosis</h2>
+
+<section class="glass pad">
+  <form id="f" action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+    <div class="frame" id="frame">
+      <img id="pv" alt="" {% if result %}src="{{ result.preview }}"{% else %}hidden{% endif %}>
+      <video id="cam" autoplay playsinline muted hidden></video>
+      <div class="ph" id="ph" {% if result %}hidden{% endif %}>
+        <div class="big">&#128247;</div><b>Capture or upload a leaf photo</b><small>Runs offline on this computer</small>
+      </div>
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="scanline" id="scan" hidden></div>
+    </div>
+    <input id="image" name="image" type="file" accept="image/*" hidden>
+    <input id="shot" type="file" accept="image/*" capture="environment" hidden>
+    <div class="btns">
+      <button type="button" class="btn lime" id="btn-cam">&#128247; Webcam</button>
+      <button type="button" class="btn ghost" id="btn-up">&#128444; Upload</button>
+      <button type="button" class="btn ghost" id="btn-phone">&#128241; Phone camera</button>
+    </div>
+    <button type="submit" class="btn solid wide" id="go">Analyse leaf</button>
+    <button type="button" class="btn lime wide" id="snap" hidden>Take photo</button>
+    <p id="status" class="muted-w center" hidden>Analysing the leaf&hellip;</p>
+  </form>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+</section>
+
+{% if not result %}
+<section class="glass pad">
+  <h4>&#128161; For a better result</h4>
+  <ul class="tipsl">{% for t in photo_tips %}<li>{{ t }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if result %}
+<section class="glass card-result {{ 'healthy' if (result.tier == 'likely' and result.healthy) else result.tier }}" id="result"
+         data-label="{{ result.label }}" data-conf="{{ result.confidence }}" data-tier="{{ result.tier }}">
+  <div class="rhead">
+    <div class="ring" style="--p:{{ result.confidence }}"><b>{{ result.confidence }}%</b></div>
+    <div>
+      <span class="pill">
+        {% if result.tier == 'likely' %}{{ 'Looks healthy' if result.healthy else 'Likely' }}
+        {% elif result.tier == 'possible' %}Possible{% else %}Not sure{% endif %}
+      </span>
+      <h2>{{ result.crop }}</h2><h3>{{ result.condition }}</h3>
+    </div>
+  </div>
+  <div class="rbody">
+    {% if result.tier == 'likely' %}<p>Confirm by checking the plant itself before acting.</p>
+    {% elif result.tier == 'possible' %}<p>Not certain. Retake a closer, sharper photo and compare the candidates below.</p>
+    {% else %}<p>Try a closer photo of the affected leaf in good light. This may be a plant or problem the model does not know ({{ n_classes }} classes).</p>{% endif %}
+
+    <h4>Top matches</h4>
+    {% for m in result.top3 %}
+    <div class="bar"><span>{{ m.name }}</span><b>{{ m.pct }}%</b><i style="width:{{ m.pct }}%"></i></div>
+    {% endfor %}
+
+    {% if result.tier != 'unsure' %}
+      {{ sections(result.sections, result.tier == 'likely') }}
+      {% if result.tier != 'likely' %}
+      <div class="block"><h5>&#8644; The other candidates</h5>
+        {% for o in result.others %}<p><b>{{ o.name }}</b><br>{{ o.description }}</p>{% endfor %}</div>
+      {% endif %}
+    {% endif %}
+
+    <p class="muted small">{{ result.filename }} &middot; {{ result.ms }} ms on CPU &middot; model: {{ model_name }}</p>
+    <p class="muted small">Guidance only, not a substitute for expert advice.</p>
+    <button class="btn lime wide" id="save-garden" type="button">&#127807; Save to My Garden</button>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script>PC.diagnoseInit();</script>{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set bg = 'garden' %}
+{% block content %}
+<h2 class="page-title">My Garden</h2>
+<div id="garden-empty" class="glass pad empty" hidden>
+  <div class="big">&#127807;</div><b>No plants yet</b>
+  <p>Diagnose a leaf and press "Save to My Garden", or add a plant by hand. Photos and history stay in this browser.</p>
+  <a class="btn solid" href="{{ url_for('diagnose') }}">Diagnose a plant</a>
+</div>
+<div id="garden-grid" class="grid"></div>
+<form id="add-plant" class="glass pad">
+  <h4>Add a plant</h4>
+  <input id="np-name" placeholder="Plant name, e.g. Tomato by the fence" required>
+  <input id="np-photo" type="file" accept="image/*">
+  <button class="btn solid wide" type="submit">Add to My Garden</button>
+</form>
+<div id="plant-detail"></div>
+{% endblock %}
+{% block scripts %}<script>PC.gardenInit();</script>{% endblock %}
