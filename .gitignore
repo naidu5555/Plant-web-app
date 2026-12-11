@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/_dummy_model/
+uploads/
+
+# large Android model (112 MB, over GitHub limit); used only by the Flutter app
+model/plant_convnext_f32.tflite
+*.tflite

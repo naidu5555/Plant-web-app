@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set bg = 'home' %}
+{% block content %}
+<h2 class="page-title">Care tips</h2>
+<a class="glass item" href="{{ url_for('library') }}"><span class="dot ok">&#128269;</span>Search the disease library<span class="chev">&rsaquo;</span></a>
+<h3 class="sec">Take a better photo</h3>
+<div class="glass pad"><ul class="tipsl">{% for t in photo_tips %}<li>{{ t }}</li>{% endfor %}</ul></div>
+<h3 class="sec">Care basics</h3>
+{% for title, icon, pts in topics %}
+<div class="glass pad topic"><h4><i>{{ icon }}</i>{{ title }}</h4><ul class="tipsl">{% for p in pts %}<li>{{ p }}</li>{% endfor %}</ul></div>
+{% endfor %}
+<p class="muted-w small">General horticultural practices, not a diagnosis. Disease-specific advice appears on a result only where it has been checked against extension sources.</p>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% set bg = 'garden' %}
+{% block content %}
+<a class="back" href="{{ url_for('garden') }}">&larr; My Garden</a>
+<h2 class="page-title">Reminders</h2>
+<div id="rem-list"></div>
+<form id="rem-form" class="glass pad">
+  <h4>New reminder</h4>
+  <input id="r-title" placeholder="e.g. Water, inspect leaves, re-scan" required list="r-ideas">
+  <datalist id="r-ideas"><option>Water</option><option>Inspect leaves</option><option>Re-scan for disease</option><option>Fertilise</option></datalist>
+  <select id="r-plant"><option value="">No specific plant</option></select>
+  <select id="r-repeat"><option value="0">Once</option><option value="1">Every day</option><option value="3">Every 3 days</option><option value="7">Every week</option><option value="14">Every 2 weeks</option></select>
+  <input id="r-date" type="date" required>
+  <button class="btn solid wide" type="submit">Save reminder</button>
+  <p class="muted small">Reminders show inside the app (saved in this browser). They do not send notifications.</p>
+</form>
+{% endblock %}
+{% block scripts %}<script>PC.remindersInit();</script>{% endblock %}

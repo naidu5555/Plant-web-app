@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set bg = 'home' %}
+{% block content %}
+<section class="hello">
+  <p id="today" class="muted-w">&nbsp;</p>
+  <h1>Hello, <span id="uname">Grower</span>!</h1>
+</section>
+
+<form class="search glass" action="{{ url_for('library') }}" method="get">
+  <span>&#128269;</span>
+  <input name="q" placeholder="Search plant diseases and care" aria-label="Search">
+</form>
+
+<a class="hero glass" href="{{ url_for('diagnose') }}">
+  <div>
+    <span class="pill white">&#10024; AI DIAGNOSIS</span>
+    <h2>Identify Plant<br>Diseases</h2>
+    <p>Camera, webcam or upload.<br>Runs offline on this computer.</p>
+    <span class="btn lime">&#128247; Start scan</span>
+  </div>
+  <div class="badge-big">&#127803;</div>
+</a>
+
+<h3 class="sec">Quick actions</h3>
+<div class="quick">
+  <a class="glass" href="{{ url_for('diagnose') }}"><i>&#128247;</i>Diagnose<br>Plant</a>
+  <a class="glass" href="{{ url_for('tips') }}"><i>&#128214;</i>Care<br>Tips</a>
+  <a class="glass" href="{{ url_for('reminders') }}"><i>&#9200;</i>Reminders</a>
+  <a class="glass" href="{{ url_for('garden') }}"><i>&#127807;</i>My<br>Garden</a>
+</div>
+
+<h3 class="sec">My plants <a class="more" href="{{ url_for('garden') }}">See all</a></h3>
+<div id="plants-row" class="row"></div>
+
+<div id="next-rem"></div>
+
+<h3 class="sec">Daily plant-care tip</h3>
+<div class="glass pad tip"><i>&#128161;</i><p id="daily-tip">{{ daily_tips[0] }}</p></div>
+{% endblock %}
+{% block scripts %}
+<script>PC.homeInit({{ daily_tips | tojson }});</script>
+{% endblock %}
