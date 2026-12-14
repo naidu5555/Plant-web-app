@@ -69,7 +69,8 @@
 
     <p class="muted small">{{ result.filename }} &middot; {{ result.ms }} ms on CPU &middot; model: {{ model_name }}</p>
     <p class="muted small">Guidance only, not a substitute for expert advice.</p>
-    <button class="btn lime wide" id="save-garden" type="button">&#127807; Save to My Garden</button>
+    {% if result.tier != 'unsure' %}<button class="btn lime wide" id="save-garden" type="button">&#127807; Save to My Garden</button>
+    {% else %}<p class="muted small">Not saved to My Garden because the model is not sure. Try a clearer photo of a single leaf.</p>{% endif %}
   </div>
 </section>
 {% endif %}

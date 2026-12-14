@@ -1,0 +1,48 @@
+/* Plant Care "Natural": forest greens, earth tones, warm sunlight. Layered on botanica.css. */
+:root { --bt1:#b7e07a; --bt2:#8fd19e; --bt3:#d9b36c; --bt4:#c9714a; --bt5:#f2d98b; --btink:#f4f7ea; }
+body { background:#0b1a10; }
+.bg { opacity:.55; filter:saturate(1.05) contrast(1.05) brightness(.95); }
+.bg-overlay { background:radial-gradient(80% 55% at 85% -5%,rgba(255,226,140,.30),transparent 62%), radial-gradient(70% 60% at 0% 30%,rgba(60,120,50,.35),transparent 65%),
+  linear-gradient(180deg,rgba(8,28,14,.58),rgba(10,32,18,.72) 55%,rgba(14,26,14,.9)); }
+.bt-bg::before { background:radial-gradient(30% 26% at 85% 8%,rgba(255,214,120,.45),transparent 70%), radial-gradient(28% 24% at 15% 40%,rgba(120,190,90,.35),transparent 70%), radial-gradient(30% 26% at 60% 90%,rgba(70,130,80,.35),transparent 70%); opacity:.5; }
+.bt-bg::after { background:radial-gradient(24% 22% at 30% 85%,rgba(201,160,90,.25),transparent 70%); opacity:.4; }
+.bt-rays { background:repeating-linear-gradient(112deg,transparent 0 140px,rgba(255,240,190,.09) 170px,transparent 240px 360px); }
+.bt .glass { background:linear-gradient(150deg,rgba(255,252,235,.13),rgba(255,252,235,.04)); border-color:rgba(255,248,220,.2); box-shadow:0 22px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,250,225,.25); }
+.bt .top { background:rgba(10,30,16,.55); }
+.bt .logo { background:linear-gradient(145deg,#d8f0a0,#6fae4e 70%); box-shadow:inset -3px -4px 8px rgba(0,0,0,.2), 0 0 18px rgba(150,210,90,.45); }
+.bt .avatar { background:linear-gradient(145deg,#f6dfa0,#c98d4a); color:#3a2410; box-shadow:0 0 14px rgba(230,180,90,.4); }
+.bt .hello h1 { background:linear-gradient(90deg,#fff8e0 0%,#d4eb98 40%,#9fd18a 70%,#fff8e0 100%); background-size:260% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; }
+.bt .page-title { background:linear-gradient(90deg,#fff8e0,#cfe99a 55%,#9fd18a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.bt .sec::before { background:linear-gradient(90deg,#c9e583,#e3b95f); box-shadow:0 0 10px rgba(201,229,131,.6); }
+.bt .hero { background:linear-gradient(135deg,rgba(90,150,60,.34),rgba(30,80,50,.38) 55%,rgba(190,150,70,.26)); }
+.bt .hero::before { background:conic-gradient(from var(--ang),#c9e583,#7fbf7a,#e3b95f,#d98b5f,#c9e583); }
+.bt .pill.white { color:#d6f0a0; border-color:rgba(214,240,160,.5); box-shadow:0 0 14px rgba(214,240,160,.2); }
+.bt .btn.lime { background:linear-gradient(135deg,#d6ee8e,#7dbb5a); color:#14320f; box-shadow:0 10px 24px rgba(110,170,70,.4), inset 0 1px 0 rgba(255,255,255,.55); }
+.bt .btn.solid { background:linear-gradient(135deg,#5b9a45,#2f6b3f); box-shadow:0 10px 24px rgba(50,110,60,.45), inset 0 1px 0 rgba(255,255,255,.3); }
+.bt .btn.lime:hover, .bt .btn.solid:hover { box-shadow:0 14px 32px rgba(120,180,70,.5); }
+.bt .btn.danger { background:linear-gradient(135deg,#c9553f,#8f2f26); }
+.bt .quick a:nth-child(1) i { background:linear-gradient(145deg,#c5e88a,#5c9c3f); box-shadow:inset -5px -7px 12px rgba(0,0,0,.25), inset 4px 4px 8px rgba(255,255,255,.5), 0 0 18px rgba(110,170,70,.5); }
+.bt .quick a:nth-child(2) i { background:linear-gradient(145deg,#f4d98a,#c98d2f); box-shadow:inset -5px -7px 12px rgba(0,0,0,.25), inset 4px 4px 8px rgba(255,255,255,.5), 0 0 18px rgba(210,160,60,.5); }
+.bt .quick a:nth-child(3) i { background:linear-gradient(145deg,#eaa585,#b4553a); box-shadow:inset -5px -7px 12px rgba(0,0,0,.25), inset 4px 4px 8px rgba(255,255,255,.5), 0 0 18px rgba(190,100,70,.5); }
+.bt .quick a:nth-child(4) i { background:linear-gradient(145deg,#a9d9b4,#3f8a63); box-shadow:inset -5px -7px 12px rgba(0,0,0,.25), inset 4px 4px 8px rgba(255,255,255,.5), 0 0 18px rgba(70,140,100,.5); }
+.bt .topic i, .bt .dot { background:linear-gradient(145deg,rgba(190,225,130,.5),rgba(90,150,80,.35)); }
+.bt .plant { background:linear-gradient(145deg,#3f7d45,#1f4d33); }
+.bt .row .plant:nth-child(4n+2), .bt .grid .plant:nth-child(4n+2) { background:linear-gradient(145deg,#a8742f,#5e3d1c); }
+.bt .row .plant:nth-child(4n+3), .bt .grid .plant:nth-child(4n+3) { background:linear-gradient(145deg,#6f9a3a,#35582a); }
+.bt .row .plant:nth-child(4n), .bt .grid .plant:nth-child(4n) { background:linear-gradient(145deg,#8a6a45,#3f2f1e); }
+.bt .search:focus-within { box-shadow:0 0 0 2px rgba(201,229,131,.55), 0 18px 40px rgba(110,170,70,.2); }
+.bt input:focus { border-color:#c9e583; box-shadow:0 0 0 3px rgba(201,229,131,.18); }
+.bt .frame { border-color:rgba(201,229,131,.4); background:radial-gradient(70% 70% at 50% 40%,rgba(120,180,80,.14),rgba(8,22,12,.6)),
+  linear-gradient(rgba(201,229,131,.06) 1px,transparent 1px) 0 0/28px 28px, linear-gradient(90deg,rgba(201,229,131,.06) 1px,transparent 1px) 0 0/28px 28px, #09170d; box-shadow:inset 0 0 50px rgba(120,180,80,.14), 0 0 36px rgba(150,200,90,.12); }
+.bt .corner { border-color:#c9e583; filter:drop-shadow(0 0 6px #c9e583); }
+.bt .scanline { background:linear-gradient(180deg,transparent,rgba(201,229,131,.5),transparent); border-bottom-color:#d6ee8e; box-shadow:0 10px 26px rgba(201,229,131,.8); }
+.bt .frame .ph .big { filter:drop-shadow(0 0 14px rgba(201,229,131,.6)); }
+.bt .card-result { background:linear-gradient(150deg,rgba(14,34,20,.86),rgba(18,28,16,.82)); }
+.bt .card-result::before { background:conic-gradient(from var(--ang),var(--accent),#d9b36c,#7fbf7a,var(--accent)); }
+.bt .card-result.likely { --accent:#e2705c; } .bt .card-result.healthy { --accent:#8fd26a; } .bt .card-result.possible { --accent:#e8b84a; }
+.bt .ring::before { background:#0e2314; }
+.bt .block h5 { color:#cfe99a; } .bt .block { background:rgba(255,250,225,.06); }
+.bt .nav { background:rgba(10,30,16,.62); }
+.bt .nav a.on { background:linear-gradient(135deg,rgba(190,225,130,.28),rgba(90,150,80,.22)); box-shadow:inset 0 0 0 1px rgba(201,229,131,.45), 0 0 18px rgba(150,200,90,.22); }
+.bt .nav a.on::after { background:#c9e583; box-shadow:0 0 8px #c9e583; }
+.bt-chips span { background:rgba(255,250,225,.07); border-color:rgba(255,248,220,.16); }

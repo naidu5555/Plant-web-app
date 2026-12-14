@@ -72,3 +72,13 @@ notebook_export_cell.py the Colab code that writes the artefacts
 ## Not included in this repository
 
 `plant_convnext_f32.tflite` (112 MB, the larger ConvNeXt-Tiny model used by the Android app) exceeds GitHub's 100 MB file limit and is not needed for the web app, which uses the 14 MB `plant_effnet_lite0.onnx`.
+
+## Look and feel
+
+The app ships with three looks, chosen in **Settings > Appearance** (stored in the browser):
+
+- **Natural** (default): forest greens, soft light, slowly growing plants in the background and a small 3D plant on the home page (three.js, bundled in `static/vendor`, so it works offline).
+- **Neon**: the same effects with glowing colours.
+- **Classic**: the plain, fast style.
+
+The themes are decoration only; the model code is identical in all three. At a "Not sure" result the app does not offer "Save to My Garden".

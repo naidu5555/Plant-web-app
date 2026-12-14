@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Plant Care{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>try{window.PC_THEME=localStorage.getItem('pc_theme')||'natural';}catch(e){window.PC_THEME='natural';}
+if(window.PC_THEME!=='classic'){document.write('<link rel="stylesheet" href="{{ url_for('static', filename='botanica.css') }}">');}
+if(window.PC_THEME==='natural'){document.write('<link rel="stylesheet" href="{{ url_for('static', filename='natural.css') }}">');}</script>
 </head>
 <body class="{% block bodyclass %}{% endblock %}" data-bg="{{ url_for('static', filename='img/bg_' ~ (bg or 'home') ~ '.jpg') }}">
   <div class="bg" style="background-image:url('{{ url_for('static', filename='img/bg_' ~ (bg or 'home') ~ '.jpg') }}')"></div>
@@ -25,5 +28,6 @@
   </nav>
   <script src="{{ url_for('static', filename='app.js') }}"></script>
   {% block scripts %}{% endblock %}
+  <script>if(window.PC_THEME!=='classic'){['vendor/three.min.js','plant3d.js','botanica.js'].forEach(function(f){document.write('<script src="/static/'+f+'"><\/script>');});}</script>
 </body>
 </html>

@@ -5,6 +5,12 @@
 <section class="glass pad"><h4>Profile</h4>
   <input id="name-in" placeholder="Your name">
   <button class="btn solid wide" id="name-save" type="button">Save name</button></section>
+<section class="glass pad"><h4>Appearance</h4>
+  <p class="small">Natural: earthy greens and sunlight. Neon: glowing colours. Both have animated plants and 3D. Classic is the plain, fast look.</p>
+  <div class="btns">
+    <button class="btn solid" id="th-natural" type="button">&#127807; Natural</button>
+    <button class="btn solid" id="th-botanica" type="button">&#10024; Neon</button>
+    <button class="btn ghost" id="th-classic" type="button">Classic</button></div></section>
 <section class="glass pad"><h4>About the model</h4>
   <p><b>{{ config.model_name }}</b> &middot; {{ n_classes }} classes &middot; runs on CPU with ONNX Runtime.</p>
   <p class="small">{{ config.training_data }}</p>
@@ -19,4 +25,5 @@
   <button class="btn danger wide" id="wipe" type="button">Delete all plants, photos and reminders</button></section>
 {% endblock %}
 {% block scripts %}<script>PC.settingsInit();
+['natural','botanica','classic'].forEach(function(t){document.getElementById('th-'+t).onclick=function(){try{localStorage.setItem('pc_theme',t);}catch(e){}location.reload();};});
 </script>{% endblock %}
